@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --neon-matrix: #00ff66;
+    --neon-cyber: #bc00dd;
+    --neon-cyan: #00f0ff;
+    
+    /* اللون الافتراضي النشط عند التحميل */
+    --active-neon: var(--neon-matrix);
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #111111;
+    font-family: 'Syne', 'Cairo', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* تأثير الحبوب السينمائي الخفيف جداً الخلفي */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+/* حركة الشريط الإعلاني المتحرك (Marquee) */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+/* تأثير وهج النيون السينمائي الفخم للبروتاليست */
+.neon-glow {
+  text-shadow: 0 0 10px var(--active-neon), 0 0 20px var(--active-neon);
+}
+
+.neon-border {
+  box-shadow: 0 0 15px var(--active-neon);
+  border-color: var(--active-neon);
+}
+
+/* تخصيص السكرول بار ليناسب فخامة الموقع */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #111111;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--active-neon);
+}
